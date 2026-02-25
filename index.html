@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get GPT - 나만의 LLM</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Get GPT</h1>
+            <p class="subtitle">나만의 LLM with Llama</p>
+            <div class="model-selector">
+                <select id="modelSelect" class="model-select">
+                    <option value="llama3">Llama 3</option>
+                    <option value="llama3.1">Llama 3.1</option>
+                    <option value="llama2">Llama 2</option>
+                    <option value="codellama">Code Llama</option>
+                    <option value="mistral">Mistral</option>
+                </select>
+                <button id="refreshModels" class="refresh-btn">🔄</button>
+            </div>
+        </header>
+        
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        안녕하세요! 저는 Get GPT입니다. Llama 모델을 사용하여 대화합니다. 무엇을 도와드릴까요?
+                    </div>
+                    <div class="message-time" id="currentTime"></div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="프롬프트를 입력하세요..." autocomplete="off" rows="1"></textarea>
+                    <button id="sendButton" class="send-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="settings-row">
+                    <div class="setting-item">
+                        <label for="maxTokens">Max Tokens:</label>
+                        <input type="number" id="maxTokens" value="500" min="50" max="2000">
+                    </div>
+                    <div class="setting-item">
+                        <label for="temperature">Temperature:</label>
+                        <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                        <span id="tempValue">0.7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="loading" id="loadingIndicator">
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+    
+    <div class="status-bar" id="statusBar">
+        <span id="statusText">연결 중...</span>
+        <span id="modelInfo">Model: llama3</span>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
